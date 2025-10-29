@@ -1,0 +1,25 @@
+{
+  "name": "mr-summarizer",
+  "version": "1.0.0",
+  "description": "MR Summarizer is a Command-Line Interface (CLI) application built with Node.js that allows users to summarize text quickly and efficiently.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "mrsummarizer": "./src/app.js"
+  },
+  "keywords": [
+    "text",
+    "summarizer",
+    "summary",
+    "simplify"
+  ],
+  "author": "Matt Elliott",
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
+    "openai": "^6.7.0"
+  }
+}
