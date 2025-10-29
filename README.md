@@ -44,6 +44,10 @@ When Done:
 npm unlink
 ```
 
+4. Set up ENV file
+   You will need to add a .env file with your OpenAI (or whatever AI Service you use) API Key(s) so you can prompt the AI for an answer. If you do not choose to use OpenAI you will need to update the "summarizeText" function. Otherwise, enjoy.
+   And no, you cannot have my API Key!
+
 ## Usage
 
 ### Summarize Text from the Command Line
