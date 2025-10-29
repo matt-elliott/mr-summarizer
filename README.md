@@ -55,7 +55,7 @@ npm unlink
 You can pass text directly to the CLI:
 
 ```bash
-mr-summarizer "Your long text here..."
+mrsummarizer "Your long text here..."
 ```
 
 ### Summarize Text from a File
@@ -63,32 +63,30 @@ mr-summarizer "Your long text here..."
 Provide a file path to summarize its content:
 
 ```bash
-mr-summarizer -f /path/to/your/file.txt
+mrsummarizer -f /path/to/your/file.txt
 ```
 
-### Customize Summary Length
-
-Use the `-l` or `--length` option to specify the desired summary length:
+### Summarize in PIRATE MODE!
 
 ```bash
-mr-summarizer -l 100 "Your long text here..."
+mrsummarizer -fp <inputText>
 ```
 
 ## Options
 
-| Option         | Description                              |
-| -------------- | ---------------------------------------- |
-| `-f, --file`   | Path to the input file                   |
-| `-l, --length` | Desired length of the summary (in words) |
-| `-h, --help`   | Display help information                 |
+| Option         | Description                    |
+| -------------- | ------------------------------ |
+| `-f, --file`   | Path to the input file         |
+| `-p, --pirate` | Boolean to enable Pirate Mode! |
+| `-h, --help`   | Display help information       |
 
 ## Example
 
 ```bash
-mr-summarizer -f example.txt -l 50
+mr-summarizer -f example.txt -p
 ```
 
-This command summarizes the content of `example.txt` into 50 words.
+This command summarizes the content of `example.txt` using Pirate Mode, Yarr!
 
 ## License
 
