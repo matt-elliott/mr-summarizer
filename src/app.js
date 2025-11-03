@@ -8,19 +8,30 @@ const dotenv = require("dotenv");
 dotenv.config({ quiet: true, override: false });
 const client = new openai({ apiKey: process.env.OPENAI_API_KEY });
 
-async function summarizeText(text, pirateMode) {
+async function summarizeText(text, options) {
   let summary = "";
   let instructions =
-    "Summarize text concisely. Break main concepts into bullet points. Give opinion about the writing, what mood it is in, and how well written it is.";
+    "Summarize text concisely. Break main concepts into bullet points. If text has any lists or array of items transcribe them into bullet points.";
   let top_p_value = 0.2;
-  if (pirateMode) {
-    instructions += "Your tone is that of a pirate.";
+
+  if (options.sentiment) {
+    instructions =
+      "Your response should have two sections: 'Summary' and 'Sentiment'. Summarize text concisely. Break main concepts into bullet points as well as providing deep analysis of text.  If text has any lists or array of items transcribe them into bullet points. Also, perform sentiment analysis on text  as 'positive','negative',or 'nuetral' and explain your reasoning thoroughly";
+  }
+
+  if (options.keyword) {
+    instructions +=
+      "Also add a third section for 'Keywords'. This section will present data in a data that should have the following columns: 'Keyword', 'Repition Rate', and 'Importance'. Fill in the table with the keywords retrieved from the text filling in the Keyword and Repitition Rate found in the text. The importance column for each Keyword is a combination of number of times it has been repeated and the tone it is used in. More emphatic, emotional, strong, or presuasive language denotes a more important keyword than emotionless, weak, and nonpresuasive language.";
+  }
+
+  if (options.pirate) {
+    instructions += "Your tone and role is that of a roudy pirate.";
     top_p_value = 0.7;
   }
 
   try {
     summary = await client.responses.create({
-      model: "gpt-4o-mini",
+      model: "gpt-4o",
       input: text,
       instructions: instructions,
       max_output_tokens: 500,
@@ -49,6 +60,11 @@ function init() {
       "-p, --pirate",
       "Mr. Summarizer will speak like a pirate. Arr matey!!"
     )
+    .option(
+      "-s, --sentiment",
+      "Mr. Summarizer will also perform sentiment analysis."
+    )
+    .option("-k, --keyword", "Mr. Summarizer will also a keyword search.")
     .hook("preAction", (thisCommand, actionCommand) => {
       if (thisCommand.opts().file) {
         const allowedExtensions = [".txt", ".rtf", ".md"];
@@ -67,20 +83,17 @@ function init() {
     .action(async (input) => {
       const options = program.opts();
       let summary = "";
-      // console.debug("I got options, I can pass them like Stockton!\n", options);
+
       if (options.file) {
         try {
-          const file = await fsPromises.readFile(input, "utf8");
-          // console.log("Nice file you got there...\n", file);
-          console.debug("typeof file", typeof file);
-          summary = await summarizeText(file, options.pirate);
+          input = await fsPromises.readFile(input, "utf8");
         } catch (error) {
-          console.error("We ain't summarized s**t!\n", error);
+          console.error("There was a problem with receiving the file:", error);
           process.exit(1);
         }
-      } else {
-        summary = await summarizeText(input, options.pirate);
       }
+
+      summary = await summarizeText(input, options);
 
       console.log(`##################\n\n${summary}\n\n##################`);
 
